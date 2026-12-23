@@ -1,0 +1,46 @@
+name: Build Android APK
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'android/**'
+      - '.github/workflows/android-apk.yml'
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  apk:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+      - name: Ensure Android SDK
+        shell: bash
+        run: |
+          set -euo pipefail
+          sdk="${ANDROID_SDK_ROOT:-$ANDROID_HOME}"
+          if [ ! -f "$sdk/platforms/android-35/android.jar" ] || [ ! -x "$sdk/build-tools/35.0.0/aapt2" ]; then
+            yes | sdkmanager --licenses >/dev/null || true
+            sdkmanager 'platforms;android-35' 'build-tools;35.0.0'
+          fi
+      - name: Compile and sign APK
+        run: bash android/build-apk.sh
+      - name: Upload APK artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: KlarDeutsch-APK
+          path: android/build/KlarDeutsch.apk
+          if-no-files-found: error
+      - name: Publish APK for direct download
+        env:
+          GH_TOKEN: ${{ github.token }}
+        shell: bash
+        run: |
+          tag="android-v1.0.${GITHUB_RUN_NUMBER}"
+          gh release create "$tag" android/build/KlarDeutsch.apk --target "$GITHUB_SHA" \
+            --title "KlarDeutsch Android $tag" \
+            --notes "Installable Android APK with bundled lessons and native German text-to-speech. Signed with a build-specific key; uninstalling an earlier differently-signed APK may be necessary before installing."
