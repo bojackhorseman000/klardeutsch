@@ -1,0 +1,2763 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#0b0f17" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="description" content="KlarDeutsch A1.1 – Tägliches Aussprache- und Akzenttraining" />
+  <title>KlarDeutsch A1.1 – Aussprache & Akzent</title>
+  <link rel="manifest" href="./manifest.json" />
+  <link rel="icon" type="image/png" sizes="192x192" href="./icon-192.png" />
+  <link rel="apple-touch-icon" href="./icon-192.png" />
+  <style>
+    :root {
+      --bg: #0b0f17;
+      --surface: #121826;
+      --surface-2: #192234;
+      --surface-3: #222e46;
+      --border: #263248;
+      --text: #f8fafc;
+      --text-muted: #94a3b8;
+      --text-dim: #64748b;
+      --accent: #38bdf8;
+      --accent-soft: rgba(56, 189, 248, 0.14);
+      --violet: #a78bfa;
+      --violet-soft: rgba(167, 139, 250, 0.14);
+      --green: #10b981;
+      --green-soft: rgba(16, 185, 129, 0.14);
+      --amber: #f59e0b;
+      --amber-soft: rgba(245, 158, 11, 0.14);
+      --red: #f43f5e;
+      --red-soft: rgba(244, 63, 94, 0.15);
+      --radius: 16px;
+      --radius-sm: 10px;
+      --safe-bottom: env(safe-area-inset-bottom, 0px);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html, body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+      font-size: 15px;
+      line-height: 1.45;
+      min-height: 100dvh;
+      overflow-x: hidden;
+    }
+
+    .app-shell {
+      max-width: 520px;
+      margin: 0 auto;
+      min-height: 100dvh;
+      display: flex;
+      flex-direction: column;
+      padding-bottom: calc(78px + var(--safe-bottom));
+    }
+
+    /* Top Header */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 30;
+      background: rgba(11, 15, 23, 0.92);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+      padding: 12px 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-width: 0;
+    }
+
+    .brand-logo {
+      width: 34px;
+      height: 34px;
+      border-radius: 10px;
+      background: linear-gradient(135deg, #38bdf8, #6366f1);
+      display: grid;
+      place-items: center;
+      font-weight: 800;
+      font-size: 14px;
+      color: #0b0f17;
+      flex-shrink: 0;
+      letter-spacing: -0.02em;
+    }
+
+    .brand-text h1 {
+      font-size: 15px;
+      font-weight: 700;
+      letter-spacing: -0.01em;
+      white-space: nowrap;
+    }
+
+    .brand-sub {
+      font-size: 11px;
+      color: var(--text-muted);
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .topbar-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-shrink: 0;
+    }
+
+    .pill-stat {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 6px 10px;
+      border-radius: 999px;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--text);
+    }
+
+    .pill-stat.streak {
+      color: #fbbf24;
+      border-color: rgba(251, 191, 36, 0.3);
+      background: rgba(251, 191, 36, 0.08);
+    }
+
+    .icon-btn {
+      width: 36px;
+      height: 36px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--surface-2);
+      color: var(--text-muted);
+      font-weight: 700;
+      font-size: 15px;
+      display: grid;
+      place-items: center;
+      cursor: pointer;
+      transition: background 0.15s, color 0.15s, border-color 0.15s;
+    }
+
+    .icon-btn:hover, .icon-btn:focus-visible {
+      background: var(--surface-3);
+      color: var(--text);
+      outline: none;
+    }
+
+    .icon-btn.active {
+      border-color: var(--accent);
+      color: var(--accent);
+      background: var(--accent-soft);
+    }
+
+    /* Main Content */
+    .main {
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      flex: 1;
+    }
+
+    .view {
+      display: none;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .view.active {
+      display: flex;
+    }
+
+    /* Day Strip */
+    .day-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 10px 12px;
+    }
+
+    .day-nav-btn {
+      width: 38px;
+      height: 38px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--surface-2);
+      color: var(--text);
+      font-size: 16px;
+      cursor: pointer;
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+    }
+
+    .day-nav-btn:disabled {
+      opacity: 0.35;
+      cursor: not-allowed;
+    }
+
+    .day-info {
+      text-align: center;
+      flex: 1;
+      min-width: 0;
+    }
+
+    .day-title {
+      font-size: 15px;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+    }
+
+    .day-theme {
+      font-size: 12px;
+      color: var(--text-muted);
+    }
+
+    /* Progress Dots */
+    .step-dots {
+      display: flex;
+      gap: 6px;
+      align-items: center;
+    }
+
+    .step-dot {
+      flex: 1;
+      height: 6px;
+      border-radius: 999px;
+      background: var(--surface-3);
+      border: none;
+      cursor: pointer;
+      transition: background 0.2s, transform 0.15s;
+      padding: 0;
+    }
+
+    .step-dot.done {
+      background: var(--green);
+    }
+
+    .step-dot.current {
+      background: var(--accent);
+      transform: scaleY(1.3);
+    }
+
+    /* Card */
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .sentence-meta {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      font-size: 12px;
+      color: var(--text-muted);
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 3px 9px;
+      border-radius: 999px;
+      font-size: 11px;
+      font-weight: 600;
+      border: 1px solid var(--border);
+      background: var(--surface-2);
+      color: var(--text-muted);
+    }
+
+    .badge.sky {
+      color: var(--accent);
+      background: var(--accent-soft);
+      border-color: rgba(56, 189, 248, 0.3);
+    }
+
+    .badge.violet {
+      color: var(--violet);
+      background: var(--violet-soft);
+      border-color: rgba(167, 139, 250, 0.3);
+    }
+
+    .badge.green {
+      color: var(--green);
+      background: var(--green-soft);
+      border-color: rgba(16, 185, 129, 0.3);
+    }
+
+    .sentence-text {
+      font-size: 25px;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      line-height: 1.28;
+      color: #ffffff;
+      padding: 4px 0;
+    }
+
+    .structure-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 8px;
+    }
+
+    .structure-box {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 9px 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+
+    .structure-label {
+      font-size: 10px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--text-dim);
+    }
+
+    .structure-val {
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--text);
+    }
+
+    .structure-val.betonung {
+      color: #fde68a;
+      letter-spacing: 0.01em;
+    }
+
+    /* Audio Controls */
+    .audio-section {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .audio-row {
+      display: flex;
+      gap: 8px;
+      align-items: stretch;
+    }
+
+    .btn {
+      min-height: 44px;
+      padding: 10px 14px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      background: var(--surface-2);
+      color: var(--text);
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      transition: transform 0.1s, background 0.15s, border-color 0.15s;
+      font-family: inherit;
+    }
+
+    .btn:active {
+      transform: scale(0.98);
+    }
+
+    .btn:disabled {
+      opacity: 0.4;
+      cursor: not-allowed;
+      transform: none;
+    }
+
+    .btn-primary {
+      background: var(--accent);
+      color: #08101c;
+      border-color: var(--accent);
+      font-weight: 700;
+    }
+
+    .btn-primary:hover:not(:disabled) {
+      background: #7dd3fc;
+    }
+
+    .btn-record {
+      background: var(--red-soft);
+      border-color: rgba(244, 63, 94, 0.45);
+      color: #fda4af;
+    }
+
+    .btn-record.recording {
+      background: var(--red);
+      border-color: var(--red);
+      color: #ffffff;
+      animation: pulse-rec 1.2s infinite;
+    }
+
+    @keyframes pulse-rec {
+      0%, 100% { box-shadow: 0 0 0 0 rgba(244, 63, 94, 0.55); }
+      50% { box-shadow: 0 0 0 8px rgba(244, 63, 94, 0); }
+    }
+
+    .btn-play-user {
+      background: var(--violet-soft);
+      border-color: rgba(167, 139, 250, 0.4);
+      color: #ddd6fe;
+    }
+
+    .btn-compare {
+      background: var(--surface-2);
+      border-color: var(--border);
+      color: var(--text-muted);
+      font-size: 13px;
+    }
+
+    .btn-compare:not(:disabled):hover {
+      color: var(--text);
+      border-color: var(--accent);
+    }
+
+    .speed-group {
+      display: flex;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 3px;
+      gap: 3px;
+      flex-shrink: 0;
+    }
+
+    .speed-btn {
+      border: none;
+      background: transparent;
+      color: var(--text-muted);
+      font-size: 12px;
+      font-weight: 700;
+      padding: 0 10px;
+      min-height: 36px;
+      border-radius: 9px;
+      cursor: pointer;
+      font-family: inherit;
+    }
+
+    .speed-btn.active {
+      background: var(--surface-3);
+      color: var(--accent);
+    }
+
+    .rec-status {
+      font-size: 12px;
+      color: var(--text-muted);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      min-height: 18px;
+    }
+
+    .rec-dot {
+      display: inline-block;
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--red);
+      margin-right: 6px;
+    }
+
+    /* Strict Warning Banner */
+    .strict-banner {
+      background: rgba(245, 158, 11, 0.1);
+      border: 1px solid rgba(245, 158, 11, 0.32);
+      border-radius: var(--radius-sm);
+      padding: 10px 12px;
+      font-size: 12.5px;
+      font-weight: 600;
+      color: #fcd34d;
+      display: flex;
+      align-items: flex-start;
+      gap: 8px;
+      line-height: 1.4;
+    }
+
+    /* Sliders */
+    .score-block {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      padding: 12px;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+    }
+
+    .score-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .score-title {
+      font-size: 14px;
+      font-weight: 700;
+    }
+
+    .score-desc {
+      font-size: 11.5px;
+      color: var(--text-muted);
+    }
+
+    .score-value-pill {
+      font-size: 17px;
+      font-weight: 800;
+      font-variant-numeric: tabular-nums;
+      padding: 3px 10px;
+      border-radius: 8px;
+      background: var(--surface-3);
+      min-width: 56px;
+      text-align: center;
+    }
+
+    .score-low { color: #fb7185; }
+    .score-mid { color: #fbbf24; }
+    .score-high { color: #34d399; }
+
+    .slider-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .step-mini {
+      width: 34px;
+      height: 34px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      font-size: 16px;
+      font-weight: 700;
+      cursor: pointer;
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+    }
+
+    input[type="range"] {
+      -webkit-appearance: none;
+      appearance: none;
+      flex: 1;
+      height: 8px;
+      border-radius: 999px;
+      background: var(--surface-3);
+      outline: none;
+    }
+
+    input[type="range"]::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      background: var(--accent);
+      border: 3px solid #0b0f17;
+      cursor: pointer;
+    }
+
+    input[type="range"].violet-slider::-webkit-slider-thumb {
+      background: var(--violet);
+    }
+
+    /* Focus Tags */
+    .tags-label {
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--text-muted);
+    }
+
+    .tag-cloud {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 7px;
+    }
+
+    .tag-chip {
+      padding: 7px 11px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--surface-2);
+      color: var(--text-muted);
+      font-size: 12.5px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.15s;
+      font-family: inherit;
+    }
+
+    .tag-chip.selected {
+      background: var(--amber-soft);
+      border-color: rgba(245, 158, 11, 0.55);
+      color: #fde68a;
+    }
+
+    .note-input {
+      width: 100%;
+      min-height: 44px;
+      padding: 10px 12px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border);
+      background: var(--surface-2);
+      color: var(--text);
+      font-size: 13.5px;
+      font-family: inherit;
+      outline: none;
+    }
+
+    .note-input:focus {
+      border-color: var(--accent);
+    }
+
+    .sentence-nav {
+      display: flex;
+      gap: 10px;
+    }
+
+    .sentence-nav .btn {
+      flex: 1;
+    }
+
+    /* Progress View */
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+    }
+
+    .kpi-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .kpi-label {
+      font-size: 11.5px;
+      color: var(--text-muted);
+      font-weight: 600;
+    }
+
+    .kpi-val {
+      font-size: 24px;
+      font-weight: 800;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .kpi-sub {
+      font-size: 11px;
+      color: var(--text-dim);
+    }
+
+    .chart-wrap {
+      width: 100%;
+      overflow: hidden;
+    }
+
+    .chart-legend {
+      display: flex;
+      gap: 14px;
+      font-size: 12px;
+      color: var(--text-muted);
+      margin-bottom: 8px;
+    }
+
+    .legend-dot {
+      display: inline-block;
+      width: 10px;
+      height: 10px;
+      border-radius: 3px;
+      margin-right: 5px;
+    }
+
+    .history-list {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .history-item {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 11px 12px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      cursor: pointer;
+    }
+
+    .history-item:hover {
+      border-color: var(--accent);
+    }
+
+    .history-scores {
+      display: flex;
+      gap: 8px;
+      font-variant-numeric: tabular-nums;
+      font-size: 13px;
+      font-weight: 700;
+    }
+
+    /* Plan / Days Grid */
+    .days-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+    }
+
+    .day-tile {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 13px;
+      text-align: left;
+      color: var(--text);
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      font-family: inherit;
+      transition: border-color 0.15s, background 0.15s;
+    }
+
+    .day-tile:hover {
+      border-color: var(--accent);
+    }
+
+    .day-tile.active {
+      border-color: var(--accent);
+      background: rgba(56, 189, 248, 0.08);
+    }
+
+    .day-tile-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-weight: 700;
+      font-size: 14px;
+    }
+
+    .day-tile-theme {
+      font-size: 12px;
+      color: var(--text-muted);
+    }
+
+    .day-tile-meta {
+      font-size: 11.5px;
+      color: var(--text-dim);
+      display: flex;
+      justify-content: space-between;
+    }
+
+    /* Routine & Settings */
+    .setting-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 10px 0;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .setting-row:last-child {
+      border-bottom: none;
+    }
+
+    .time-input {
+      background: var(--surface-2);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 8px 12px;
+      font-size: 15px;
+      font-weight: 700;
+      font-family: inherit;
+    }
+
+    /* Bottom Navigation */
+    .bottom-nav {
+      position: fixed;
+      bottom: 0;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 100%;
+      max-width: 520px;
+      background: rgba(18, 24, 38, 0.96);
+      backdrop-filter: blur(12px);
+      border-top: 1px solid var(--border);
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      padding: 6px 8px calc(6px + var(--safe-bottom));
+      z-index: 40;
+    }
+
+    .nav-item {
+      border: none;
+      background: transparent;
+      color: var(--text-muted);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 4px;
+      padding: 6px 4px;
+      border-radius: 10px;
+      font-size: 11px;
+      font-weight: 600;
+      cursor: pointer;
+      font-family: inherit;
+    }
+
+    .nav-item.active {
+      color: var(--accent);
+      background: var(--accent-soft);
+    }
+
+    .nav-item svg {
+      width: 20px;
+      height: 20px;
+    }
+
+    /* Modal (Turkish Hint / PWA Info / Confirm Reset) */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(5, 8, 15, 0.78);
+      backdrop-filter: blur(4px);
+      display: none;
+      align-items: flex-end;
+      justify-content: center;
+      z-index: 60;
+      padding: 16px;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    .modal-sheet {
+      width: 100%;
+      max-width: 480px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      max-height: 82dvh;
+      overflow-y: auto;
+    }
+
+    .modal-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .modal-title {
+      font-size: 15px;
+      font-weight: 700;
+    }
+
+    .help-list {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      font-size: 13px;
+      color: var(--text-muted);
+    }
+
+    .help-item {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 10px 12px;
+    }
+
+    .help-item strong {
+      color: var(--text);
+    }
+
+    /* Toast */
+    .toast {
+      position: fixed;
+      bottom: calc(84px + var(--safe-bottom));
+      left: 50%;
+      transform: translateX(-50%) translateY(16px);
+      background: #1e293b;
+      color: #f8fafc;
+      border: 1px solid var(--border);
+      padding: 9px 14px;
+      border-radius: 999px;
+      font-size: 12.5px;
+      font-weight: 600;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.2s, transform 0.2s;
+      z-index: 70;
+      white-space: nowrap;
+      max-width: 90vw;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+
+    .empty-state {
+      text-align: center;
+      padding: 24px 12px;
+      color: var(--text-muted);
+      font-size: 13px;
+    }
+  </style>
+</head>
+<body>
+  <div class="app-shell">
+    <!-- Top Bar -->
+    <header class="topbar">
+      <div class="brand">
+        <div class="brand-logo" aria-hidden="true">DE</div>
+        <div class="brand-text">
+          <h1>KlarDeutsch A1.1</h1>
+          <div class="brand-sub">
+            <span id="header-target-time">Ziel: 23:00 Uhr</span>
+            <span>•</span>
+            <span id="save-indicator">Gespeichert</span>
+          </div>
+        </div>
+      </div>
+      <div class="topbar-actions">
+        <div class="pill-stat streak" title="Aktuelle Serie">
+          <span>🔥</span>
+          <span id="header-streak">0</span>
+        </div>
+        <button id="btn-help-toggle" class="icon-btn" type="button" aria-label="Hilfe" title="Hilfe / İpucu">?</button>
+      </div>
+    </header>
+
+    <main class="main">
+      <!-- VIEW 1: TAGESÜBUNG -->
+      <section id="view-practice" class="view active" aria-label="Tagesübung">
+        <!-- Day Selector Bar -->
+        <div class="day-bar">
+          <button id="btn-prev-day" class="day-nav-btn" type="button" aria-label="Vorheriger Tag">‹</button>
+          <div class="day-info">
+            <div class="day-title">
+              <span id="day-label">Tag 1</span>
+              <span id="day-done-badge" class="badge green" style="display:none;">Erledigt</span>
+            </div>
+            <div id="day-theme" class="day-theme">Alltag &amp; Start</div>
+          </div>
+          <button id="btn-next-day" class="day-nav-btn" type="button" aria-label="Nächster Tag">›</button>
+        </div>
+
+        <!-- Sentence Step Indicator -->
+        <div id="step-dots" class="step-dots" role="tablist" aria-label="Sätze des Tages"></div>
+
+        <!-- Sentence Card -->
+        <article class="card">
+          <div class="sentence-meta">
+            <span id="sentence-counter" class="badge sky">Satz 1 / 6</span>
+            <span id="sentence-focus" class="badge violet">Fokus: ü · V2</span>
+          </div>
+
+          <div id="sentence-text" class="sentence-text">Jetzt bin ich müde.</div>
+
+          <div class="structure-grid">
+            <div class="structure-box">
+              <span class="structure-label">Wortstellung</span>
+              <span id="sentence-wordorder" class="structure-val">Zeit (Pos. 1) + Verb (Pos. 2)</span>
+            </div>
+            <div class="structure-box">
+              <span class="structure-label">Betonung</span>
+              <span id="sentence-stress" class="structure-val betonung">JETZT bin ich MÜ-de.</span>
+            </div>
+          </div>
+
+          <!-- Audio & Shadowing -->
+          <div class="audio-section">
+            <div class="audio-row">
+              <button id="btn-tts" class="btn btn-primary" type="button" style="flex:1;">
+                <span id="tts-icon">▶</span>
+                <span id="tts-label">Anhören (DE)</span>
+              </button>
+              <div class="speed-group" role="group" aria-label="Sprechgeschwindigkeit">
+                <button id="btn-speed-1" class="speed-btn active" type="button">1.0x</button>
+                <button id="btn-speed-08" class="speed-btn" type="button">0.8x</button>
+              </div>
+            </div>
+
+            <div class="audio-row">
+              <button id="btn-record" class="btn btn-record" type="button" style="flex:1;">
+                <span id="rec-icon">●</span>
+                <span id="rec-label">Aufnehmen</span>
+              </button>
+              <button id="btn-play-rec" class="btn btn-play-user" type="button" style="flex:1;" disabled>
+                <span>♪</span>
+                <span>Anhören</span>
+              </button>
+            </div>
+
+            <button id="btn-compare" class="btn btn-compare" type="button" disabled>
+              <span>⇄</span>
+              <span>Vergleich: Deutsch → Eigene Aufnahme</span>
+            </button>
+
+            <div id="rec-status" class="rec-status">
+              <span id="rec-status-text">Bereit für Shadowing.</span>
+              <span id="rec-timer"></span>
+            </div>
+          </div>
+        </article>
+
+        <!-- Scoring Card -->
+        <article class="card">
+          <div class="strict-banner" role="note">
+            <span>⚠</span>
+            <span>Strenge Bewertung: Referenz ist ein deutscher Muttersprachler.</span>
+          </div>
+
+          <!-- Aussprache Slider -->
+          <div class="score-block">
+            <div class="score-head">
+              <div>
+                <div class="score-title">Aussprache</div>
+                <div class="score-desc">Klarheit &amp; Genauigkeit der Laute</div>
+              </div>
+              <div id="val-aussprache" class="score-value-pill score-mid">0.0</div>
+            </div>
+            <div class="slider-row">
+              <button id="btn-aus-minus" class="step-mini" type="button" aria-label="Aussprache minus 0.1">−</button>
+              <input id="slider-aussprache" type="range" min="0" max="10" step="0.1" value="0" aria-label="Aussprache Bewertung" />
+              <button id="btn-aus-plus" class="step-mini" type="button" aria-label="Aussprache plus 0.1">+</button>
+            </div>
+          </div>
+
+          <!-- Akzent Slider -->
+          <div class="score-block">
+            <div class="score-head">
+              <div>
+                <div class="score-title">Akzent</div>
+                <div class="score-desc">Rhythmus, Melodie, Betonung &amp; Fluss</div>
+              </div>
+              <div id="val-akzent" class="score-value-pill score-mid">0.0</div>
+            </div>
+            <div class="slider-row">
+              <button id="btn-akz-minus" class="step-mini" type="button" aria-label="Akzent minus 0.1">−</button>
+              <input id="slider-akzent" class="violet-slider" type="range" min="0" max="10" step="0.1" value="0" aria-label="Akzent Bewertung" />
+              <button id="btn-akz-plus" class="step-mini" type="button" aria-label="Akzent plus 0.1">+</button>
+            </div>
+          </div>
+
+          <!-- Sound Issue Tags -->
+          <div>
+            <div class="tags-label" style="margin-bottom:8px;">Fokus-Laute &amp; Baustellen markieren:</div>
+            <div id="tag-cloud" class="tag-cloud"></div>
+          </div>
+
+          <!-- Personal Note -->
+          <input id="sentence-note" class="note-input" type="text" maxlength="160" placeholder="Kurze Notiz (z. B. ch zu hart, Ende zu flach)..." aria-label="Eigene Notiz" />
+
+          <!-- Sentence Navigation -->
+          <div class="sentence-nav">
+            <button id="btn-prev-sentence" class="btn" type="button">← Zurück</button>
+            <button id="btn-next-sentence" class="btn btn-primary" type="button">Weiter →</button>
+          </div>
+        </article>
+      </section>
+
+      <!-- VIEW 2: FORTSCHRITT -->
+      <section id="view-progress" class="view" aria-label="Fortschritt">
+        <div class="kpi-grid">
+          <div class="kpi-card">
+            <span class="kpi-label">Aktuelle Serie</span>
+            <span id="kpi-streak" class="kpi-val" style="color:#fbbf24;">0 Tage</span>
+            <span id="kpi-today-status" class="kpi-sub">Heute noch offen</span>
+          </div>
+          <div class="kpi-card">
+            <span class="kpi-label">Bewertete Sätze</span>
+            <span id="kpi-rated-count" class="kpi-val">0</span>
+            <span id="kpi-total-count" class="kpi-sub">von 67 Sätzen</span>
+          </div>
+          <div class="kpi-card">
+            <span class="kpi-label">Ø Aussprache</span>
+            <span id="kpi-avg-aus" class="kpi-val" style="color:var(--accent);">–</span>
+            <span class="kpi-sub">Skala 0.0 – 10.0</span>
+          </div>
+          <div class="kpi-card">
+            <span class="kpi-label">Ø Akzent</span>
+            <span id="kpi-avg-akz" class="kpi-val" style="color:var(--violet);">–</span>
+            <span class="kpi-sub">Skala 0.0 – 10.0</span>
+          </div>
+        </div>
+
+        <article class="card">
+          <div class="sentence-meta">
+            <strong style="color:var(--text); font-size:14px;">Verlauf nach Tagen</strong>
+            <span class="badge">Tag 1 – 14</span>
+          </div>
+          <div class="chart-legend">
+            <span><span class="legend-dot" style="background:var(--accent);"></span>Aussprache</span>
+            <span><span class="legend-dot" style="background:var(--violet);"></span>Akzent</span>
+          </div>
+          <div id="chart-container" class="chart-wrap"></div>
+        </article>
+
+        <article class="card">
+          <div class="sentence-meta">
+            <strong style="color:var(--text); font-size:14px;">Häufige Baustellen</strong>
+          </div>
+          <div id="top-issues" class="tag-cloud"></div>
+        </article>
+
+        <article class="card">
+          <div class="sentence-meta">
+            <strong style="color:var(--text); font-size:14px;">Tagesübersicht</strong>
+            <span class="badge">Tippen zum Öffnen</span>
+          </div>
+          <div id="history-list" class="history-list"></div>
+        </article>
+      </section>
+
+      <!-- VIEW 3: 14-TAGE-PLAN -->
+      <section id="view-plan" class="view" aria-label="14-Tage-Plan">
+        <article class="card" style="padding:14px;">
+          <strong style="font-size:14px;">14-Tage-Plan (Niveau A1.1)</strong>
+          <p style="font-size:12.5px; color:var(--text-muted);">Wähle einen Tag aus. Kurze Alltagssätze mit V2-Wortstellung, Modalverben und klarer Betonung.</p>
+        </article>
+        <div id="days-grid" class="days-grid"></div>
+      </section>
+
+      <!-- VIEW 4: ROUTINE & APP -->
+      <section id="view-routine" class="view" aria-label="Routine und App">
+        <article class="card">
+          <strong style="font-size:15px;">Tägliche Routine</strong>
+          <div class="setting-row">
+            <div>
+              <div style="font-weight:600; font-size:14px;">Tagesziel-Uhrzeit</div>
+              <div style="font-size:12px; color:var(--text-muted);">Feste tägliche Übungszeit</div>
+            </div>
+            <input id="input-target-time" class="time-input" type="time" value="23:00" aria-label="Tagesziel-Uhrzeit" />
+          </div>
+          <div class="setting-row">
+            <div>
+              <div style="font-weight:600; font-size:14px;">Countdown bis Tagesziel</div>
+              <div id="routine-countdown" style="font-size:12.5px; color:var(--accent); font-weight:600;">–</div>
+            </div>
+            <span id="routine-today-badge" class="badge">Offen</span>
+          </div>
+        </article>
+
+        <article class="card">
+          <strong style="font-size:15px;">Android PWA &amp; Speicher</strong>
+          <p style="font-size:12.5px; color:var(--text-muted);">
+            Alle Bewertungen, Serien und Notizen werden automatisch lokal gespeichert. Auf Android kannst du diese Seite über das Browser-Menü (⋮ → „Zum Startbildschirm hinzufügen“) als App installieren.
+          </p>
+          <button id="btn-install-pwa" class="btn btn-primary" type="button" style="display:none;">
+            Als Android-App installieren
+          </button>
+          <div style="display:flex; gap:8px; flex-wrap:wrap;">
+            <button id="btn-export-json" class="btn" type="button" style="flex:1;">Daten exportieren</button>
+            <button id="btn-reset-open" class="btn" type="button" style="flex:1; color:#fda4af; border-color:rgba(244,63,94,0.35);">Zurücksetzen</button>
+          </div>
+        </article>
+      </section>
+    </main>
+
+    <!-- Bottom Navigation -->
+    <nav class="bottom-nav" aria-label="Hauptnavigation">
+      <button class="nav-item active" data-view="practice" type="button">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3Z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/><line x1="12" y1="19" x2="12" y2="22"/></svg>
+        <span>Übung</span>
+      </button>
+      <button class="nav-item" data-view="progress" type="button">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v18h18"/><path d="m19 9-5 5-4-4-3 3"/></svg>
+        <span>Fortschritt</span>
+      </button>
+      <button class="nav-item" data-view="plan" type="button">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+        <span>Tage</span>
+      </button>
+      <button class="nav-item" data-view="routine" type="button">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+        <span>Routine</span>
+      </button>
+    </nav>
+  </div>
+
+  <!-- Optional Help / Turkish Hint Modal (Closed by default) -->
+  <div id="modal-help" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="help-modal-title">
+    <div class="modal-sheet">
+      <div class="modal-header">
+        <span id="help-modal-title" class="modal-title">Hilfe &amp; Türkçe İpucu</span>
+        <button id="btn-close-help" class="icon-btn" type="button" aria-label="Schließen">✕</button>
+      </div>
+      <div class="help-list">
+        <div class="help-item">
+          <strong>Aktueller Satz (Anlam &amp; İpucu):</strong>
+          <div id="help-sentence-tr" style="margin-top:4px; color:#e2e8f0;"></div>
+        </div>
+        <div class="help-item">
+          <strong>Arayüz Sözlüğü:</strong><br />
+          • <strong>Anhören (DE):</strong> Alman telaffuzuyla dinle (1.0x normal / 0.8x yavaş)<br />
+          • <strong>Aufnehmen / Anhören:</strong> Kendi sesini kaydet ve tekrar dinle<br />
+          • <strong>Vergleich:</strong> Önce Almanca sesi, hemen ardından kendi kaydını çalar<br />
+          • <strong>Aussprache:</strong> Seslerin netliği ve doğruluğu (0–10)<br />
+          • <strong>Akzent:</strong> Ritim, vurgu, tonlama ve doğal akış (0–10)<br />
+          • <strong>Wortstellung / Betonung:</strong> Kelime sırası (V2) ve vurgulu heceler
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Reset Confirmation Modal -->
+  <div id="modal-reset" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="reset-modal-title">
+    <div class="modal-sheet">
+      <div class="modal-header">
+        <span id="reset-modal-title" class="modal-title">Daten zurücksetzen?</span>
+        <button id="btn-close-reset" class="icon-btn" type="button" aria-label="Schließen">✕</button>
+      </div>
+      <p style="font-size:13px; color:var(--text-muted);">
+        Möchtest du wirklich alle Bewertungen, Notizen und deine Serie löschen? Dieser Schritt kann nicht rückgängig gemacht werden.
+      </p>
+      <div style="display:flex; gap:10px;">
+        <button id="btn-cancel-reset" class="btn" type="button" style="flex:1;">Abbrechen</button>
+        <button id="btn-confirm-reset" class="btn btn-record" type="button" style="flex:1; background:var(--red); color:#fff;">Löschen</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <script>
+    (function () {
+      'use strict';
+
+      // =========================================================
+      // 1. A1.1 CURRICULUM (TAG 1 - TAG 14)
+      // =========================================================
+      const CURRICULUM = [
+        {
+          day: 1,
+          theme: 'Alltag & Start',
+          sentences: [
+            {
+              text: 'Jetzt bin ich müde.',
+              wordOrder: 'Zeit (Pos. 1) + Verb (Pos. 2) + Subjekt',
+              stress: 'JETZT bin ich MÜ-de.',
+              focus: 'ü · z · V2',
+              tr: 'Şimdi yorgunum. ("Jetzt" başta olduğu için fiil "bin" 2. sırada kalır; "müde"deki "ü" uzun ve dudaklar yuvarlak.)'
+            },
+            {
+              text: 'Ich trinke heute Kaffee.',
+              wordOrder: 'Subjekt + Verb (Pos. 2) + Zeit + Objekt',
+              stress: 'Ich TRIN-ke HEU-te KAF-fee.',
+              focus: 'ch · eu · r',
+              tr: 'Bugün kahve içiyorum. ("Ich" içindeki "ch" yumuşak; "heute"daki "eu" -> "oy" gibi okunur.)'
+            },
+            {
+              text: 'Ich muss noch lernen.',
+              wordOrder: 'Subjekt + Modalverb (Pos. 2) + Infinitiv (Ende)',
+              stress: 'Ich muss NOCH LER-nen.',
+              focus: 'ch (ach) · r · Satzklammer',
+              tr: 'Hâlâ ders çalışmalıyım. ("noch" içindeki "ch" boğazdan sert çıkar; mastar "lernen" cümle sonunda.)'
+            },
+            {
+              text: 'Heute möchte ich früh schlafen.',
+              wordOrder: 'Zeit (Pos. 1) + Modalverb (Pos. 2) + Infinitiv (Ende)',
+              stress: 'HEU-te MÖCH-te ich FRÜH SCHLA-fen.',
+              focus: 'ö · ch · ü · sch',
+              tr: 'Bugün erken uyumak istiyorum. ("früh"de "h" okunmaz, "ü"yü uzatır.)'
+            },
+            {
+              text: 'Ich möchte Deutsch lernen.',
+              wordOrder: 'Subjekt + Modalverb (Pos. 2) + Infinitiv (Ende)',
+              stress: 'Ich MÖCH-te DEUTSCH LER-nen.',
+              focus: 'ö · ch · eu · r',
+              tr: 'Almanca öğrenmek istiyorum. ("Deutsch" -> "Doyç", cümle sonunda tonlama hafifçe düşer.)'
+            },
+            {
+              text: 'Jetzt möchte ich Kaffee trinken.',
+              wordOrder: 'Zeit (Pos. 1) + Modalverb (Pos. 2) + Infinitiv (Ende)',
+              stress: 'JETZT MÖCH-te ich KAF-fee TRIN-ken.',
+              focus: 'z · ö · ch · r',
+              tr: 'Şimdi kahve içmek istiyorum. ("Jetzt" baştaki vurguyu taşır, "trinken" sona gider.)'
+            }
+          ]
+        },
+        {
+          day: 2,
+          theme: 'Morgenroutine',
+          sentences: [
+            {
+              text: 'Morgens trinke ich immer Tee.',
+              wordOrder: 'Zeit (Pos. 1) + Verb (Pos. 2) + Subjekt',
+              stress: 'MOR-gens TRIN-ke ich IM-mer TEE.',
+              focus: 'r · ch · langes e',
+              tr: 'Sabahları hep çay içerim. ("Tee"deki "ee" uzun ve gergin okunur.)'
+            },
+            {
+              text: 'Ich muss jetzt zur Arbeit.',
+              wordOrder: 'Subjekt + Modalverb (Pos. 2) + Zeit + Ziel',
+              stress: 'Ich muss JETZT zur AR-beit.',
+              focus: 'z · r · ei',
+              tr: 'Şimdi işe gitmeliyim. ("zur" sonundaki "r" yumuşak bir "a" gibi tınlar.)'
+            },
+            {
+              text: 'Heute habe ich wenig Zeit.',
+              wordOrder: 'Zeit (Pos. 1) + Verb (Pos. 2) + Subjekt',
+              stress: 'HEU-te HA-be ich WE-nig ZEIT.',
+              focus: 'eu · ig (-ich) · z',
+              tr: 'Bugün az vaktim var. ("wenig" sonundaki "-ig" Almancada "-ich" gibi okunur.)'
+            },
+            {
+              text: 'Ich möchte ein Brötchen essen.',
+              wordOrder: 'Subjekt + Modalverb (Pos. 2) + Infinitiv (Ende)',
+              stress: 'Ich MÖCH-te ein BRÖT-chen ES-sen.',
+              focus: 'ö · ch · r',
+              tr: 'Bir sandviç ekmeği yemek istiyorum. ("Brötchen" -> uzun "ö" + yumuşak "ch".)'
+            },
+            {
+              text: 'Jetzt kann ich kurz sitzen.',
+              wordOrder: 'Zeit (Pos. 1) + Modalverb (Pos. 2) + Infinitiv (Ende)',
+              stress: 'JETZT kann ich KURZ SIT-zen.',
+              focus: 'z · r · kurzes i',
+              tr: 'Şimdi kısaca oturabilirim. ("sitzen"daki "s" yumuşak "z", "tz" ise sert "ts" olur.)'
+            }
+          ]
+        },
+        {
+          day: 3,
+          theme: 'Einkaufen & Essen',
+          sentences: [
+            {
+              text: 'Ich kaufe heute frisches Brot.',
+              wordOrder: 'Subjekt + Verb (Pos. 2) + Zeit + Objekt',
+              stress: 'Ich KAU-fe HEU-te FRI-sches BROT.',
+              focus: 'au · eu · sch · r',
+              tr: 'Bugün taze ekmek alıyorum. ("Brot" -> uzun "o" ve net "t" bitişi.)'
+            },
+            {
+              text: 'Hier kann man gut essen.',
+              wordOrder: 'Ort (Pos. 1) + Modalverb (Pos. 2) + Infinitiv (Ende)',
+              stress: 'HIER kann man GUT ES-sen.',
+              focus: 'ie · r · langes u',
+              tr: 'Burada iyi yemek yenebilir. ("Hier"deki "ie" uzun "i", sondaki "r" çok yumuşak.)'
+            },
+            {
+              text: 'Ich möchte eine Suppe bestellen.',
+              wordOrder: 'Subjekt + Modalverb (Pos. 2) + Infinitiv (Ende)',
+              stress: 'Ich MÖCH-te ei-ne SUP-pe be-STEL-len.',
+              focus: 'ö · s (z) · st (scht)',
+              tr: 'Bir çorba sipariş etmek istiyorum. ("bestellen"daki "st" -> "şt" gibi okunur.)'
+            },
+            {
+              text: 'Abends koche ich gern Pasta.',
+              wordOrder: 'Zeit (Pos. 1) + Verb (Pos. 2) + Subjekt',
+              stress: 'A-bends KO-che ich GERN PAS-ta.',
+              focus: 'ch (ach) · ch (ich) · r',
+              tr: 'Akşamları severek makarna pişiririm. ("koche" sert ch, "ich" yumuşak ch: ikisini yan yana dene!)'
+            }
+          ]
+        },
+        {
+          day: 4,
+          theme: 'Sprache & Lernen',
+          sentences: [
+            {
+              text: 'Ich lerne jeden Tag Deutsch.',
+              wordOrder: 'Subjekt + Verb (Pos. 2) + Zeit + Objekt',
+              stress: 'Ich LER-ne JE-den TAG DEUTSCH.',
+              focus: 'r · Auslautverhärtung (g→k)',
+              tr: 'Her gün Almanca öğreniyorum. ("Tag" sonundaki "g" hafifçe "k" gibi sertleşir.)'
+            },
+            {
+              text: 'Heute kann ich besser sprechen.',
+              wordOrder: 'Zeit (Pos. 1) + Modalverb (Pos. 2) + Infinitiv (Ende)',
+              stress: 'HEU-te kann ich BES-ser SPRE-chen.',
+              focus: 'sp (schp) · r · ch',
+              tr: 'Bugün daha iyi konuşabiliyorum. ("sprechen" -> "şpre-hın", başı "şp".)'
+            },
+            {
+              text: 'Ich muss neue Wörter üben.',
+              wordOrder: 'Subjekt + Modalverb (Pos. 2) + Infinitiv (Ende)',
+              stress: 'Ich muss NEU-e WÖR-ter Ü-ben.',
+              focus: 'eu · ö · ü · -er',
+              tr: 'Yeni kelimeler çalışmalıyım. ("Wörter" sonundaki "-er" yumuşak "a" gibi biter.)'
+            },
+            {
+              text: 'Jetzt möchte ich laut lesen.',
+              wordOrder: 'Zeit (Pos. 1) + Modalverb (Pos. 2) + Infinitiv (Ende)',
+              stress: 'JETZT MÖCH-te ich LAUT LE-sen.',
+              focus: 'au · langes e · s (z)',
+              tr: 'Şimdi sesli okumak istiyorum. ("lesen" -> uzun "e" ve yumuşak "z" sesi.)'
+            },
+            {
+              text: 'Oft höre ich deutsche Musik.',
+              wordOrder: 'Zeit (Pos. 1) + Verb (Pos. 2) + Subjekt',
+              stress: 'OFT HÖ-re ich DEUT-sche Mu-SIK.',
+              focus: 'ö · r · Wortbetonung',
+              tr: 'Sık sık Alman müziği dinlerim. ("Musik" kelimesinde vurgu ikinci hecede: Mu-SIK.)'
+            }
+          ]
+        },
+        {
+          day: 5,
+          theme: 'Unterwegs & Stadt',
+          sentences: [
+            {
+              text: 'Ich fahre heute mit dem Bus.',
+              wordOrder: 'Subjekt + Verb (Pos. 2) + Zeit + Mittel',
+              stress: 'Ich FAH-re HEU-te mit dem BUS.',
+              focus: 'langes a · r · eu',
+              tr: 'Bugün otobüsle gidiyorum. ("fahre"deki "h" sessizdir, "a"yı uzatır.)'
+            },
+            {
+              text: 'Jetzt muss ich zum Bahnhof.',
+              wordOrder: 'Zeit (Pos. 1) + Modalverb (Pos. 2) + Ziel',
+              stress: 'JETZT muss ich zum BAHN-hof.',
+              focus: 'z · langes a · h',
+              tr: 'Şimdi tren garına gitmeliyim. ("Bahnhof"ta ilk hece vurgulu ve "a" uzun.)'
+            },
+            {
+              text: 'Hier kann ich links gehen.',
+              wordOrder: 'Ort (Pos. 1) + Modalverb (Pos. 2) + Infinitiv (Ende)',
+              stress: 'HIER kann ich LINKS GE-hen.',
+              focus: 'ie · ch · langes e',
+              tr: 'Burada sola gidebilirim. ("gehen" iki heceli gibi yumuşak akar: ge-en.)'
+            },
+            {
+              text: 'Morgen besuche ich meine Freunde.',
+              wordOrder: 'Zeit (Pos. 1) + Verb (Pos. 2) + Subjekt',
+              stress: 'MOR-gen be-SU-che ich mei-ne FREUN-de.',
+              focus: 'ch (ach) · eu · r',
+              tr: 'Yarın arkadaşlarımı ziyaret ediyorum. ("besuche"de vurgu ikinci hecede.)'
+            }
+          ]
+        },
+        {
+          day: 6,
+          theme: 'Freizeit & Sport',
+          sentences: [
+            {
+              text: 'Heute möchte ich spazieren gehen.',
+              wordOrder: 'Zeit (Pos. 1) + Modalverb (Pos. 2) + Infinitiv (Ende)',
+              stress: 'HEU-te MÖCH-te ich spa-ZIE-ren ge-hen.',
+              focus: 'sp (schp) · z · ie',
+              tr: 'Bugün yürüyüşe çıkmak istiyorum. ("spazieren" -> "şpa-tsii-rın".)'
+            },
+            {
+              text: 'Ich spiele am Abend Tennis.',
+              wordOrder: 'Subjekt + Verb (Pos. 2) + Zeit + Objekt',
+              stress: 'Ich SPIE-le am A-bend TEN-nis.',
+              focus: 'sp (schp) · ie · d→t',
+              tr: 'Akşam tenis oynuyorum. ("Abend" sonundaki "d" net bir "t" gibi biter.)'
+            },
+            {
+              text: 'Am Sonntag kann ich lange schlafen.',
+              wordOrder: 'Zeit (Pos. 1) + Modalverb (Pos. 2) + Infinitiv (Ende)',
+              stress: 'Am SONN-tag kann ich LAN-ge SCHLA-fen.',
+              focus: 'ng · sch · Satzmelodie',
+              tr: 'Pazar günü uzun uyuyabilirim. ("lange"deki "ng" tek bir geniz sesi, sondaki "g" ayrı okunmaz.)'
+            },
+            {
+              text: 'Ich lese gern ein Buch.',
+              wordOrder: 'Subjekt + Verb (Pos. 2) + Adverb + Objekt',
+              stress: 'Ich LE-se GERN ein BUCH.',
+              focus: 'ch (ach) · langes u',
+              tr: 'Severek kitap okurum. ("Buch" uzun "u" + sert "ch".)'
+            },
+            {
+              text: 'Jetzt höre ich einen Podcast.',
+              wordOrder: 'Zeit (Pos. 1) + Verb (Pos. 2) + Subjekt',
+              stress: 'JETZT HÖ-re ich ei-nen POD-cast.',
+              focus: 'ö · ch · Rhythmus',
+              tr: 'Şimdi bir podcast dinliyorum. ("einen" hızlı ve hafif söylenir, vurgu "hören" ve "Podcast"ta.)'
+            }
+          ]
+        },
+        {
+          day: 7,
+          theme: 'Wetter & Kleidung',
+          sentences: [
+            {
+              text: 'Heute scheint die Sonne schön.',
+              wordOrder: 'Zeit (Pos. 1) + Verb (Pos. 2) + Subjekt',
+              stress: 'HEU-te SCHEINT die SON-ne SCHÖN.',
+              focus: 'sch · ei · ö',
+              tr: 'Bugün güneş güzel parlıyor. ("schön"deki "ö" uzun ve yuvarlak.)'
+            },
+            {
+              text: 'Jetzt brauche ich eine Jacke.',
+              wordOrder: 'Zeit (Pos. 1) + Verb (Pos. 2) + Subjekt',
+              stress: 'JETZT BRAU-che ich ei-ne JA-cke.',
+              focus: 'r · au · ch (ach)',
+              tr: 'Şimdi bir cekete ihtiyacım var. ("Jacke"daki "J" -> "Y" gibi okunur.)'
+            },
+            {
+              text: 'Draußen ist es sehr kalt.',
+              wordOrder: 'Ort (Pos. 1) + Verb (Pos. 2) + Subjekt',
+              stress: 'DRAU-ßen ist es SEHR KALT.',
+              focus: 'r · au · ß · langes e',
+              tr: 'Dışarısı çok soğuk. ("ß" her zaman keskin "s"dir.)'
+            },
+            {
+              text: 'Ich möchte heute drinnen bleiben.',
+              wordOrder: 'Subjekt + Modalverb (Pos. 2) + Infinitiv (Ende)',
+              stress: 'Ich MÖCH-te HEU-te DRIN-nen BLEI-ben.',
+              focus: 'ö · r · ei',
+              tr: 'Bugün içeride kalmak istiyorum. ("bleiben" -> "blay-bın", son hece hafif.)'
+            }
+          ]
+        },
+        {
+          day: 8,
+          theme: 'Arbeit & Termine',
+          sentences: [
+            {
+              text: 'Ich habe morgen einen Termin.',
+              wordOrder: 'Subjekt + Verb (Pos. 2) + Zeit + Objekt',
+              stress: 'Ich HA-be MOR-gen ei-nen Ter-MIN.',
+              focus: 'r · Wortbetonung (Ter-MIN)',
+              tr: 'Yarın bir randevum var. ("Termin"de vurgu ikinci hecede ve "i" uzun.)'
+            },
+            {
+              text: 'Heute muss ich viel arbeiten.',
+              wordOrder: 'Zeit (Pos. 1) + Modalverb (Pos. 2) + Infinitiv (Ende)',
+              stress: 'HEU-te muss ich VIEL AR-bei-ten.',
+              focus: 'v (f) · ie · ei',
+              tr: 'Bugün çok çalışmalıyım. ("viel"deki "v" -> "f" gibi okunur: fiil.)'
+            },
+            {
+              text: 'Um acht beginne ich pünktlich.',
+              wordOrder: 'Zeit (Pos. 1) + Verb (Pos. 2) + Subjekt',
+              stress: 'Um ACHT be-GIN-ne ich PÜNKT-lich.',
+              focus: 'ch (ach) · ü · ch (ich)',
+              tr: 'Saat sekizde tam vaktinde başlıyorum. ("pünktlich"te "ü" kısa, "-lich" yumuşak.)'
+            },
+            {
+              text: 'Jetzt schreibe ich eine E-Mail.',
+              wordOrder: 'Zeit (Pos. 1) + Verb (Pos. 2) + Subjekt',
+              stress: 'JETZT SCHREI-be ich ei-ne E-MAIL.',
+              focus: 'schr · ei · ch',
+              tr: 'Şimdi bir e-posta yazıyorum. ("schreiben"da "sch" ve "r" akıcı birleşir.)'
+            },
+            {
+              text: 'Später kann ich kurz anrufen.',
+              wordOrder: 'Zeit (Pos. 1) + Modalverb (Pos. 2) + Infinitiv (Ende)',
+              stress: 'SPÄ-ter kann ich KURZ AN-ru-fen.',
+              focus: 'sp (schp) · ä · r',
+              tr: 'Daha sonra kısaca arayabilirim. ("anrufen"da vurgu ön ek "AN" üzerinde.)'
+            }
+          ]
+        },
+        {
+          day: 9,
+          theme: 'Zuhause & Alltag',
+          sentences: [
+            {
+              text: 'Ich räume heute mein Zimmer auf.',
+              wordOrder: 'Subjekt + Verb (Pos. 2) + Präfix (Ende)',
+              stress: 'Ich RÄU-me HEU-te mein ZIM-mer AUF.',
+              focus: 'äu (oy) · z · -er',
+              tr: 'Bugün odamı topluyorum. (Ayrılabilen fiil "aufräumen": "auf" en sona gider ve vurgulanır.)'
+            },
+            {
+              text: 'Jetzt muss ich die Küche putzen.',
+              wordOrder: 'Zeit (Pos. 1) + Modalverb (Pos. 2) + Infinitiv (Ende)',
+              stress: 'JETZT muss ich die KÜ-che PUT-zen.',
+              focus: 'ü · ch (ich) · tz',
+              tr: 'Şimdi mutfağı temizlemeliyim. ("Küche" -> kısa "ü" + yumuşak "ch".)'
+            },
+            {
+              text: 'Abends sehe ich gern fern.',
+              wordOrder: 'Zeit (Pos. 1) + Verb (Pos. 2) + Präfix (Ende)',
+              stress: 'A-bends SE-he ich GERN FERN.',
+              focus: 'langes e · r · Satzklammer',
+              tr: 'Akşamları severek televizyon izlerim. ("fernsehen" ayrılır, "fern" sonda vurgulanır.)'
+            },
+            {
+              text: 'Hier ist es sehr ruhig.',
+              wordOrder: 'Ort (Pos. 1) + Verb (Pos. 2) + Subjekt',
+              stress: 'HIER ist es SEHR RU-hig.',
+              focus: 'ie · r · -ig (-ich)',
+              tr: 'Burası çok sakin. ("ruhig" -> "ruu-ich", ortadaki "h" okunmaz.)'
+            }
+          ]
+        },
+        {
+          day: 10,
+          theme: 'Café & Gespräche',
+          sentences: [
+            {
+              text: 'Ich möchte bitte einen Kaffee.',
+              wordOrder: 'Subjekt + Modalverb (Pos. 2) + Objekt',
+              stress: 'Ich MÖCH-te BIT-te ei-nen KAF-fee.',
+              focus: 'ö · ch · kurzes i',
+              tr: 'Lütfen bir kahve istiyorum. ("bitte"deki "i" kısa, "tt" net.)'
+            },
+            {
+              text: 'Können Sie das bitte wiederholen?',
+              wordOrder: 'Modalverb (Pos. 1) + Subjekt + Infinitiv (Ende)',
+              stress: 'KÖN-nen Sie das BIT-te wie-der-HO-len?',
+              focus: 'ö · Frage-Melodie (↑)',
+              tr: 'Bunu lütfen tekrar edebilir misiniz? (Evet/Hayır sorusu: cümle sonunda ses tonu yükselir!)'
+            },
+            {
+              text: 'Ich verstehe das Wort nicht.',
+              wordOrder: 'Subjekt + Verb (Pos. 2) + Objekt + Negation',
+              stress: 'Ich ver-STE-he das WORT NICHT.',
+              focus: 'v (f) · st (scht) · ch',
+              tr: 'Bu kelimeyi anlamıyorum. ("verstehen" -> "fer-şte-en", vurgu "STE" hecesinde.)'
+            },
+            {
+              text: 'Heute sprechen wir sehr langsam.',
+              wordOrder: 'Zeit (Pos. 1) + Verb (Pos. 2) + Subjekt',
+              stress: 'HEU-te SPRE-chen wir SEHR LANG-sam.',
+              focus: 'sp (schp) · ng · s (z)',
+              tr: 'Bugün çok yavaş konuşuyoruz. ("langsam"daki "s" yumuşak "z" gibi.)'
+            },
+            {
+              text: 'Danke, das hilft mir sehr.',
+              wordOrder: 'Ausdruck + Subjekt + Verb (Pos. 2)',
+              stress: 'DAN-ke, das HILFT mir SEHR.',
+              focus: 'r · langes e · Satzmelodie',
+              tr: 'Teşekkürler, bu bana çok yardımcı oluyor. ("mir" ve "sehr" sonunda yumuşak r.)'
+            }
+          ]
+        },
+        {
+          day: 11,
+          theme: 'Familie & Freunde',
+          sentences: [
+            {
+              text: 'Morgen treffe ich meinen Bruder.',
+              wordOrder: 'Zeit (Pos. 1) + Verb (Pos. 2) + Subjekt',
+              stress: 'MOR-gen TREF-fe ich mei-nen BRU-der.',
+              focus: 'r · langes u · -er',
+              tr: 'Yarın erkek kardeşimle buluşuyorum. ("Bruder" -> uzun "u", sonu yumuşak "-a".)'
+            },
+            {
+              text: 'Wir möchten zusammen Pizza essen.',
+              wordOrder: 'Subjekt + Modalverb (Pos. 2) + Infinitiv (Ende)',
+              stress: 'Wir MÖCH-ten zu-SAM-men PIZ-za ES-sen.',
+              focus: 'ö · z · s (z)',
+              tr: 'Birlikte pizza yemek istiyoruz. ("zusammen" -> "tsu-ZA-mın".)'
+            },
+            {
+              text: 'Ich rufe heute meine Mutter an.',
+              wordOrder: 'Subjekt + Verb (Pos. 2) + Präfix (Ende)',
+              stress: 'Ich RU-fe HEU-te mei-ne MUT-ter AN.',
+              focus: 'r · eu · -er',
+              tr: 'Bugün annemi arıyorum. ("anrufen" ayrılır, "an" en sonda.)'
+            },
+            {
+              text: 'Am Samstag feiern wir zusammen.',
+              wordOrder: 'Zeit (Pos. 1) + Verb (Pos. 2) + Subjekt',
+              stress: 'Am SAMS-tag FEI-ern wir zu-SAM-men.',
+              focus: 's (z) · ei · r',
+              tr: 'Cumartesi birlikte kutluyoruz. ("Samstag" başındaki "S" yumuşak "Z".)'
+            }
+          ]
+        },
+        {
+          day: 12,
+          theme: 'Gesundheit & Gefühl',
+          sentences: [
+            {
+              text: 'Heute fühle ich mich gut.',
+              wordOrder: 'Zeit (Pos. 1) + Verb (Pos. 2) + Subjekt',
+              stress: 'HEU-te FÜH-le ich mich GUT.',
+              focus: 'ü · ch (ich) · langes u',
+              tr: 'Bugün kendimi iyi hissediyorum. ("fühle"de "ü" uzun, "ich mich" akıcı ve yumuşak.)'
+            },
+            {
+              text: 'Ich muss viel Wasser trinken.',
+              wordOrder: 'Subjekt + Modalverb (Pos. 2) + Infinitiv (Ende)',
+              stress: 'Ich muss VIEL WAS-ser TRIN-ken.',
+              focus: 'v (f) · w · -er',
+              tr: 'Çok su içmeliyim. ("viel" -> f, "Wasser" -> v ile başlar.)'
+            },
+            {
+              text: 'Jetzt möchte ich eine Pause machen.',
+              wordOrder: 'Zeit (Pos. 1) + Modalverb (Pos. 2) + Infinitiv (Ende)',
+              stress: 'JETZT MÖCH-te ich ei-ne PAU-se MA-chen.',
+              focus: 'au · s (z) · ch (ach)',
+              tr: 'Şimdi bir mola vermek istiyorum. ("Pause" -> "PAU-ze", "machen" sert "ch".)'
+            },
+            {
+              text: 'Morgen gehe ich früh ins Bett.',
+              wordOrder: 'Zeit (Pos. 1) + Verb (Pos. 2) + Subjekt',
+              stress: 'MOR-gen GE-he ich FRÜH ins BETT.',
+              focus: 'r · ü · kurzes e',
+              tr: 'Yarın erken yatağa gidiyorum. ("Bett" kısa "e" ve net "t".)'
+            },
+            {
+              text: 'Ich kann heute gut atmen.',
+              wordOrder: 'Subjekt + Modalverb (Pos. 2) + Infinitiv (Ende)',
+              stress: 'Ich kann HEU-te GUT AT-men.',
+              focus: 'eu · langes a · Tempo',
+              tr: 'Bugün rahat nefes alabiliyorum. ("atmen" -> uzun "a", sakin ritim.)'
+            }
+          ]
+        },
+        {
+          day: 13,
+          theme: 'Reisen & Planung',
+          sentences: [
+            {
+              text: 'Im Sommer möchte ich nach Berlin.',
+              wordOrder: 'Zeit (Pos. 1) + Modalverb (Pos. 2) + Ziel',
+              stress: 'Im SOM-mer MÖCH-te ich nach Ber-LIN.',
+              focus: 's (z) · ö · ch (ach)',
+              tr: 'Yazın Berlin\'e gitmek istiyorum. ("nach" sert "ch", "Ber-LIN" ikinci hece vurgulu.)'
+            },
+            {
+              text: 'Ich muss noch ein Ticket kaufen.',
+              wordOrder: 'Subjekt + Modalverb (Pos. 2) + Infinitiv (Ende)',
+              stress: 'Ich muss NOCH ein TI-cket KAU-fen.',
+              focus: 'ch (ach) · au · Rhythmus',
+              tr: 'Hâlâ bir bilet almalıyım. ("noch" vurgulu, "ein" hafif.)'
+            },
+            {
+              text: 'Morgen packe ich meinen Koffer.',
+              wordOrder: 'Zeit (Pos. 1) + Verb (Pos. 2) + Subjekt',
+              stress: 'MOR-gen PA-cke ich mei-nen KOF-fer.',
+              focus: 'r · ch · -er',
+              tr: 'Yarın valizimi hazırlıyorum. ("Koffer" -> kısa "o", sonu yumuşak "-a".)'
+            },
+            {
+              text: 'Der Zug fährt um neun Uhr.',
+              wordOrder: 'Subjekt + Verb (Pos. 2) + Zeit',
+              stress: 'Der ZUG FÄHRT um NEUN UHR.',
+              focus: 'z · ä · eu · langes u',
+              tr: 'Tren saat dokuzda kalkıyor. ("Zug" uzun u + sert k; "fährt" uzun ä.)'
+            }
+          ]
+        },
+        {
+          day: 14,
+          theme: 'Rückblick & Ziel',
+          sentences: [
+            {
+              text: 'Ich spreche schon viel klarer.',
+              wordOrder: 'Subjekt + Verb (Pos. 2) + Adverb',
+              stress: 'Ich SPRE-che schon VIEL KLA-rer.',
+              focus: 'sp (schp) · sch · r',
+              tr: 'Şimdiden çok daha net konuşuyorum. ("schon" uzun "o", "klarer" akıcı "r".)'
+            },
+            {
+              text: 'Jeden Abend übe ich pünktlich.',
+              wordOrder: 'Zeit (Pos. 1) + Verb (Pos. 2) + Subjekt',
+              stress: 'JE-den A-bend Ü-be ich PÜNKT-lich.',
+              focus: 'langes ü · kurzes ü · ch',
+              tr: 'Her akşam tam vaktinde çalışıyorum. ("übe" uzun ü, "pünktlich" kısa ü: farkı duy!)'
+            },
+            {
+              text: 'Ich kann jetzt kurze Sätze bilden.',
+              wordOrder: 'Subjekt + Modalverb (Pos. 2) + Infinitiv (Ende)',
+              stress: 'Ich kann JETZT KUR-ze SÄT-ze BIL-den.',
+              focus: 'z · ä · Endung (-en)',
+              tr: 'Artık kısa cümleler kurabiliyorum. ("Sätze" -> "ZE-tse".)'
+            },
+            {
+              text: 'Morgen möchte ich weiter üben.',
+              wordOrder: 'Zeit (Pos. 1) + Modalverb (Pos. 2) + Infinitiv (Ende)',
+              stress: 'MOR-gen MÖCH-te ich WEI-ter Ü-ben.',
+              focus: 'ö · ei · ü · -er',
+              tr: 'Yarın çalışmaya devam etmek istiyorum. ("weiter" -> "VAY-ta".)'
+            },
+            {
+              text: 'Deutsch macht mir heute Spaß.',
+              wordOrder: 'Subjekt + Verb (Pos. 2) + Zeit + Objekt',
+              stress: 'DEUTSCH macht mir HEU-te SPASS.',
+              focus: 'eu · ch (ach) · sp (schp) · ß',
+              tr: 'Almanca bugün bana keyif veriyor. ("Spaß" -> "Şpaas", uzun "a" + keskin "s".)'
+            }
+          ]
+        }
+      ];
+
+      const ISSUE_TAGS = [
+        'ch', 'r', 'ü', 'ö', 'ä', 'z', 'sch', 'Satzmelodie', 'Wortbetonung', 'Tempo', 'Endung'
+      ];
+
+      const STORAGE_KEY = 'klardeutsch_a1_state_v1';
+
+      // =========================================================
+      // 2. STATE & STORAGE (SAFE TRY/CATCH)
+      // =========================================================
+      function defaultState() {
+        return {
+          currentDay: 1,
+          currentSentenceIdx: 0,
+          speechRate: 1.0,
+          targetTime: '23:00',
+          scores: {},          // key: "d1_s0" -> { aussprache, akzent, tags, note, rated, date }
+          activeDates: []      // array of "YYYY-MM-DD" strings when user rated a sentence
+        };
+      }
+
+      function loadState() {
+        try {
+          const raw = localStorage.getItem(STORAGE_KEY);
+          if (!raw) return defaultState();
+          const parsed = JSON.parse(raw);
+          return Object.assign(defaultState(), parsed);
+        } catch (e) {
+          return defaultState();
+        }
+      }
+
+      function saveState() {
+        try {
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+          flashSaved();
+        } catch (e) {
+          // Storage blocked or full; keep in-memory state working
+        }
+      }
+
+      let state = loadState();
+      const recordings = {}; // session-only blobs: key "d1_s0" -> { url, durationSec }
+      let mediaRecorder = null;
+      let audioChunks = [];
+      let isRecording = false;
+      let recInterval = null;
+      let recStartMs = 0;
+      let activeAudioEl = null;
+      let deferredInstallPrompt = null;
+      let activeView = 'practice';
+
+      // =========================================================
+      // 3. HELPERS
+      // =========================================================
+      function todayKey() {
+        const d = new Date();
+        const y = d.getFullYear();
+        const m = String(d.getMonth() + 1).padStart(2, '0');
+        const day = String(d.getDate()).padStart(2, '0');
+        return `${y}-${m}-${day}`;
+      }
+
+      function sentenceKey(day, idx) {
+        return `d${day}_s${idx}`;
+      }
+
+      function getDayObj(dayNum) {
+        return CURRICULUM.find(d => d.day === dayNum) || CURRICULUM[0];
+      }
+
+      function getScoreRecord(day, idx) {
+        const key = sentenceKey(day, idx);
+        return state.scores[key] || {
+          aussprache: 0,
+          akzent: 0,
+          tags: [],
+          note: '',
+          rated: false,
+          date: null
+        };
+      }
+
+      function markDateActive() {
+        const t = todayKey();
+        if (!state.activeDates.includes(t)) {
+          state.activeDates.push(t);
+          state.activeDates.sort();
+        }
+      }
+
+      function computeStreak() {
+        const set = new Set(state.activeDates || []);
+        if (set.size === 0) return 0;
+        let streak = 0;
+        const d = new Date();
+        // If today is not yet active, check from yesterday so active streak isn't prematurely 0
+        if (!set.has(todayKey())) {
+          d.setDate(d.getDate() - 1);
+        }
+        while (true) {
+          const y = d.getFullYear();
+          const m = String(d.getMonth() + 1).padStart(2, '0');
+          const day = String(d.getDate()).padStart(2, '0');
+          const k = `${y}-${m}-${day}`;
+          if (set.has(k)) {
+            streak += 1;
+            d.setDate(d.getDate() - 1);
+          } else {
+            break;
+          }
+        }
+        return streak;
+      }
+
+      function scoreColorClass(val) {
+        if (val >= 8.0) return 'score-high';
+        if (val >= 5.0) return 'score-mid';
+        return 'score-low';
+      }
+
+      function formatScore(val) {
+        const num = Number(val);
+        return Number.isFinite(num) ? num.toFixed(1) : '0.0';
+      }
+
+      let toastTimer = null;
+      function showToast(msg) {
+        const el = document.getElementById('toast');
+        el.textContent = msg;
+        el.classList.add('show');
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => el.classList.remove('show'), 2200);
+      }
+
+      let savedTimer = null;
+      function flashSaved() {
+        const el = document.getElementById('save-indicator');
+        if (!el) return;
+        el.textContent = 'Gespeichert ✓';
+        el.style.color = '#34d399';
+        clearTimeout(savedTimer);
+        savedTimer = setTimeout(() => {
+          el.textContent = 'Auto-Speicher';
+          el.style.color = '';
+        }, 1200);
+      }
+
+      function getDayStats(dayNum) {
+        const dayObj = getDayObj(dayNum);
+        const total = dayObj.sentences.length;
+        let ratedCount = 0;
+        let sumAus = 0;
+        let sumAkz = 0;
+        dayObj.sentences.forEach((_, i) => {
+          const r = state.scores[sentenceKey(dayNum, i)];
+          if (r && r.rated) {
+            ratedCount += 1;
+            sumAus += Number(r.aussprache) || 0;
+            sumAkz += Number(r.akzent) || 0;
+          }
+        });
+        return {
+          total,
+          ratedCount,
+          complete: ratedCount === total,
+          avgAus: ratedCount > 0 ? sumAus / ratedCount : null,
+          avgAkz: ratedCount > 0 ? sumAkz / ratedCount : null
+        };
+      }
+
+      // =========================================================
+      // 4. SPEECH SYNTHESIS (DE-DE) & MEDIARECORDER
+      // =========================================================
+      let cachedGermanVoice = null;
+      function pickGermanVoice() {
+        if (!('speechSynthesis' in window)) return null;
+        const voices = window.speechSynthesis.getVoices() || [];
+        const deVoices = voices.filter(v => (v.lang || '').toLowerCase().startsWith('de'));
+        if (deVoices.length === 0) return null;
+        return (
+          deVoices.find(v => /de-DE/i.test(v.lang) && /google|anna|helena|katja|natural/i.test(v.name)) ||
+          deVoices.find(v => /de-DE/i.test(v.lang)) ||
+          deVoices[0]
+        );
+      }
+
+      if ('speechSynthesis' in window) {
+        window.speechSynthesis.onvoiceschanged = () => {
+          cachedGermanVoice = pickGermanVoice();
+        };
+      }
+
+      function stopAllAudio() {
+        if ('speechSynthesis' in window) {
+          try { window.speechSynthesis.cancel(); } catch (e) {}
+        }
+        if (activeAudioEl) {
+          try {
+            activeAudioEl.pause();
+            activeAudioEl.currentTime = 0;
+          } catch (e) {}
+          activeAudioEl = null;
+        }
+        document.getElementById('tts-icon').textContent = '▶';
+        document.getElementById('tts-label').textContent = 'Anhören (DE)';
+      }
+
+      function speakGerman(text, onEndCallback) {
+        if (!('speechSynthesis' in window)) {
+          showToast('Sprachausgabe wird in diesem Browser nicht unterstützt.');
+          return;
+        }
+        stopAllAudio();
+        const utter = new SpeechSynthesisUtterance(text);
+        utter.lang = 'de-DE';
+        utter.rate = state.speechRate;
+        utter.pitch = 1.0;
+        const voice = cachedGermanVoice || pickGermanVoice();
+        if (voice) utter.voice = voice;
+
+        const iconEl = document.getElementById('tts-icon');
+        const labelEl = document.getElementById('tts-label');
+        iconEl.textContent = '■';
+        labelEl.textContent = 'Spricht...';
+
+        utter.onend = () => {
+          iconEl.textContent = '▶';
+          labelEl.textContent = 'Anhören (DE)';
+          if (typeof onEndCallback === 'function') onEndCallback();
+        };
+        utter.onerror = () => {
+          iconEl.textContent = '▶';
+          labelEl.textContent = 'Anhören (DE)';
+        };
+
+        try {
+          window.speechSynthesis.speak(utter);
+        } catch (e) {
+          showToast('Audio konnte nicht gestartet werden.');
+        }
+      }
+
+      async function toggleRecording() {
+        const key = sentenceKey(state.currentDay, state.currentSentenceIdx);
+        if (isRecording && mediaRecorder) {
+          try { mediaRecorder.stop(); } catch (e) {}
+          return;
+        }
+
+        if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia || typeof MediaRecorder === 'undefined') {
+          showToast('Mikrofonaufnahme wird hier nicht unterstützt.');
+          document.getElementById('rec-status-text').textContent = 'Mikrofon nicht verfügbar.';
+          return;
+        }
+
+        stopAllAudio();
+        try {
+          const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
+          audioChunks = [];
+          mediaRecorder = new MediaRecorder(stream);
+
+          mediaRecorder.ondataavailable = (ev) => {
+            if (ev.data && ev.data.size > 0) audioChunks.push(ev.data);
+          };
+
+          mediaRecorder.onstop = () => {
+            isRecording = false;
+            clearInterval(recInterval);
+            stream.getTracks().forEach(t => t.stop());
+
+            const blob = new Blob(audioChunks, { type: mediaRecorder.mimeType || 'audio/webm' });
+            if (recordings[key] && recordings[key].url) {
+              try { URL.revokeObjectURL(recordings[key].url); } catch (e) {}
+            }
+            const dur = Math.max(0.1, (Date.now() - recStartMs) / 1000);
+            recordings[key] = {
+              url: URL.createObjectURL(blob),
+              durationSec: dur
+            };
+            updateRecordingUI();
+            showToast('Aufnahme gespeichert.');
+          };
+
+          mediaRecorder.start();
+          isRecording = true;
+          recStartMs = Date.now();
+          updateRecordingUI();
+
+          recInterval = setInterval(() => {
+            const sec = ((Date.now() - recStartMs) / 1000).toFixed(1);
+            document.getElementById('rec-timer').textContent = `${sec} s`;
+          }, 100);
+        } catch (err) {
+          isRecording = false;
+          updateRecordingUI();
+          document.getElementById('rec-status-text').textContent = 'Mikrofonzugriff wurde verweigert.';
+          showToast('Bitte Mikrofonzugriff erlauben.');
+        }
+      }
+
+      function playUserRecording() {
+        const key = sentenceKey(state.currentDay, state.currentSentenceIdx);
+        const rec = recordings[key];
+        if (!rec || !rec.url) {
+          showToast('Noch keine Aufnahme für diesen Satz.');
+          return;
+        }
+        stopAllAudio();
+        const audio = new Audio(rec.url);
+        activeAudioEl = audio;
+        document.getElementById('rec-status-text').textContent = 'Eigene Aufnahme läuft...';
+        audio.onended = () => {
+          activeAudioEl = null;
+          updateRecordingUI();
+        };
+        audio.onerror = () => {
+          activeAudioEl = null;
+          showToast('Aufnahme konnte nicht abgespielt werden.');
+        };
+        audio.play().catch(() => {
+          showToast('Wiedergabe blockiert.');
+        });
+      }
+
+      function playComparison() {
+        const key = sentenceKey(state.currentDay, state.currentSentenceIdx);
+        if (!recordings[key]) return;
+        const dayObj = getDayObj(state.currentDay);
+        const sentence = dayObj.sentences[state.currentSentenceIdx];
+        document.getElementById('rec-status-text').textContent = 'Vergleich: Zuerst Deutsch...';
+        speakGerman(sentence.text, () => {
+          setTimeout(() => {
+            playUserRecording();
+          }, 350);
+        });
+      }
+
+      function updateRecordingUI() {
+        const key = sentenceKey(state.currentDay, state.currentSentenceIdx);
+        const rec = recordings[key];
+        const btnRec = document.getElementById('btn-record');
+        const recIcon = document.getElementById('rec-icon');
+        const recLabel = document.getElementById('rec-label');
+        const btnPlay = document.getElementById('btn-play-rec');
+        const btnCompare = document.getElementById('btn-compare');
+        const statusText = document.getElementById('rec-status-text');
+        const timerEl = document.getElementById('rec-timer');
+
+        if (isRecording) {
+          btnRec.classList.add('recording');
+          recIcon.textContent = '■';
+          recLabel.textContent = 'Stopp';
+          btnPlay.disabled = true;
+          btnCompare.disabled = true;
+          statusText.innerHTML = '<span class="rec-dot"></span>Aufnahme läuft...';
+        } else {
+          btnRec.classList.remove('recording');
+          recIcon.textContent = '●';
+          recLabel.textContent = rec ? 'Neu aufnehmen' : 'Aufnehmen';
+          btnPlay.disabled = !rec;
+          btnCompare.disabled = !rec;
+          if (rec) {
+            statusText.textContent = `Eigene Aufnahme bereit (${rec.durationSec.toFixed(1)} s).`;
+            timerEl.textContent = '';
+          } else {
+            statusText.textContent = 'Bereit für Shadowing.';
+            timerEl.textContent = '';
+          }
+        }
+      }
+
+      // =========================================================
+      // 5. RENDERING
+      // =========================================================
+      function renderHeader() {
+        const streak = computeStreak();
+        document.getElementById('header-streak').textContent = String(streak);
+        document.getElementById('header-target-time').textContent = `Ziel: ${state.targetTime} Uhr`;
+      }
+
+      function renderPractice() {
+        const dayObj = getDayObj(state.currentDay);
+        if (state.currentSentenceIdx >= dayObj.sentences.length) {
+          state.currentSentenceIdx = 0;
+        }
+        const idx = state.currentSentenceIdx;
+        const sent = dayObj.sentences[idx];
+        const rec = getScoreRecord(state.currentDay, idx);
+        const dayStats = getDayStats(state.currentDay);
+
+        document.getElementById('day-label').textContent = `Tag ${dayObj.day}`;
+        document.getElementById('day-theme').textContent = dayObj.theme;
+        document.getElementById('day-done-badge').style.display = dayStats.complete ? 'inline-flex' : 'none';
+        document.getElementById('btn-prev-day').disabled = state.currentDay <= 1;
+        document.getElementById('btn-next-day').disabled = state.currentDay >= CURRICULUM.length;
+
+        // Step dots
+        const dotsWrap = document.getElementById('step-dots');
+        dotsWrap.innerHTML = '';
+        dayObj.sentences.forEach((_, i) => {
+          const sRec = state.scores[sentenceKey(state.currentDay, i)];
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = 'step-dot' + (i === idx ? ' current' : (sRec && sRec.rated ? ' done' : ''));
+          btn.setAttribute('aria-label', `Satz ${i + 1}`);
+          btn.addEventListener('click', () => {
+            stopAllAudio();
+            state.currentSentenceIdx = i;
+            saveState();
+            renderPractice();
+          });
+          dotsWrap.appendChild(btn);
+        });
+
+        // Sentence content
+        document.getElementById('sentence-counter').textContent = `Satz ${idx + 1} / ${dayObj.sentences.length}`;
+        document.getElementById('sentence-focus').textContent = `Fokus: ${sent.focus}`;
+        document.getElementById('sentence-text').textContent = sent.text;
+        document.getElementById('sentence-wordorder').textContent = sent.wordOrder;
+        document.getElementById('sentence-stress').textContent = sent.stress;
+        document.getElementById('help-sentence-tr').textContent = sent.tr;
+
+        // Speed buttons
+        document.getElementById('btn-speed-1').classList.toggle('active', state.speechRate === 1.0);
+        document.getElementById('btn-speed-08').classList.toggle('active', state.speechRate === 0.8);
+
+        // Sliders & Scores
+        const ausVal = Number(rec.aussprache) || 0;
+        const akzVal = Number(rec.akzent) || 0;
+        document.getElementById('slider-aussprache').value = ausVal;
+        document.getElementById('slider-akzent').value = akzVal;
+
+        const ausPill = document.getElementById('val-aussprache');
+        ausPill.textContent = formatScore(ausVal);
+        ausPill.className = `score-value-pill ${scoreColorClass(ausVal)}`;
+
+        const akzPill = document.getElementById('val-akzent');
+        akzPill.textContent = formatScore(akzVal);
+        akzPill.className = `score-value-pill ${scoreColorClass(akzVal)}`;
+
+        // Tags
+        const tagCloud = document.getElementById('tag-cloud');
+        tagCloud.innerHTML = '';
+        ISSUE_TAGS.forEach(tag => {
+          const chip = document.createElement('button');
+          chip.type = 'button';
+          chip.className = 'tag-chip' + (rec.tags.includes(tag) ? ' selected' : '');
+          chip.textContent = tag;
+          chip.addEventListener('click', () => toggleIssueTag(tag));
+          tagCloud.appendChild(chip);
+        });
+
+        // Note
+        document.getElementById('sentence-note').value = rec.note || '';
+
+        // Sentence nav buttons
+        document.getElementById('btn-prev-sentence').disabled = idx === 0;
+        const nextBtn = document.getElementById('btn-next-sentence');
+        if (idx === dayObj.sentences.length - 1) {
+          nextBtn.textContent = state.currentDay < CURRICULUM.length ? 'Nächster Tag →' : 'Fortschritt ansehen →';
+        } else {
+          nextBtn.textContent = 'Nächster Satz →';
+        }
+
+        updateRecordingUI();
+      }
+
+      function updateCurrentScore(field, rawValue) {
+        const clamped = Math.max(0, Math.min(10, Math.round(Number(rawValue) * 10) / 10));
+        const key = sentenceKey(state.currentDay, state.currentSentenceIdx);
+        const rec = getScoreRecord(state.currentDay, state.currentSentenceIdx);
+        rec[field] = clamped;
+        rec.rated = true;
+        rec.date = todayKey();
+        state.scores[key] = rec;
+        markDateActive();
+        saveState();
+
+        // Fast UI update without rebuilding all DOM
+        const pillId = field === 'aussprache' ? 'val-aussprache' : 'val-akzent';
+        const sliderId = field === 'aussprache' ? 'slider-aussprache' : 'slider-akzent';
+        const pill = document.getElementById(pillId);
+        pill.textContent = formatScore(clamped);
+        pill.className = `score-value-pill ${scoreColorClass(clamped)}`;
+        document.getElementById(sliderId).value = clamped;
+
+        const dayStats = getDayStats(state.currentDay);
+        document.getElementById('day-done-badge').style.display = dayStats.complete ? 'inline-flex' : 'none';
+        renderHeader();
+      }
+
+      function toggleIssueTag(tag) {
+        const key = sentenceKey(state.currentDay, state.currentSentenceIdx);
+        const rec = getScoreRecord(state.currentDay, state.currentSentenceIdx);
+        const set = new Set(rec.tags || []);
+        if (set.has(tag)) set.delete(tag);
+        else set.add(tag);
+        rec.tags = Array.from(set);
+        state.scores[key] = rec;
+        saveState();
+        renderPractice();
+      }
+
+      function renderProgress() {
+        const totalSentences = CURRICULUM.reduce((acc, d) => acc + d.sentences.length, 0);
+        const ratedRecords = Object.values(state.scores).filter(r => r && r.rated);
+        const ratedCount = ratedRecords.length;
+        const streak = computeStreak();
+        const doneToday = (state.activeDates || []).includes(todayKey());
+
+        document.getElementById('kpi-streak').textContent = `${streak} ${streak === 1 ? 'Tag' : 'Tage'}`;
+        document.getElementById('kpi-today-status').textContent = doneToday ? 'Heute bereits geübt ✓' : `Heute noch offen (Ziel ${state.targetTime})`;
+        document.getElementById('kpi-rated-count').textContent = String(ratedCount);
+        document.getElementById('kpi-total-count').textContent = `von ${totalSentences} Sätzen`;
+
+        if (ratedCount > 0) {
+          const avgAus = ratedRecords.reduce((a, r) => a + (Number(r.aussprache) || 0), 0) / ratedCount;
+          const avgAkz = ratedRecords.reduce((a, r) => a + (Number(r.akzent) || 0), 0) / ratedCount;
+          document.getElementById('kpi-avg-aus').textContent = avgAus.toFixed(1);
+          document.getElementById('kpi-avg-akz').textContent = avgAkz.toFixed(1);
+        } else {
+          document.getElementById('kpi-avg-aus').textContent = '–';
+          document.getElementById('kpi-avg-akz').textContent = '–';
+        }
+
+        // SVG Line Chart across Days 1-14
+        renderSvgChart();
+
+        // Top issues
+        const tagCounts = {};
+        Object.values(state.scores).forEach(r => {
+          if (!r || !Array.isArray(r.tags)) return;
+          r.tags.forEach(t => { tagCounts[t] = (tagCounts[t] || 0) + 1; });
+        });
+        const sortedTags = Object.entries(tagCounts).sort((a, b) => b[1] - a[1]);
+        const issuesWrap = document.getElementById('top-issues');
+        issuesWrap.innerHTML = '';
+        if (sortedTags.length === 0) {
+          issuesWrap.innerHTML = '<span style="font-size:12.5px; color:var(--text-muted);">Noch keine Fokus-Laute markiert.</span>';
+        } else {
+          sortedTags.forEach(([tag, count]) => {
+            const span = document.createElement('span');
+            span.className = 'tag-chip selected';
+            span.style.cursor = 'default';
+            span.textContent = `${tag} (${count})`;
+            issuesWrap.appendChild(span);
+          });
+        }
+
+        // History list
+        const histWrap = document.getElementById('history-list');
+        histWrap.innerHTML = '';
+        const evaluatedDays = CURRICULUM.map(d => ({ dayObj: d, stats: getDayStats(d.day) }))
+          .filter(x => x.stats.ratedCount > 0);
+
+        if (evaluatedDays.length === 0) {
+          histWrap.innerHTML = '<div class="empty-state">Noch keine bewerteten Tage. Starte mit Tag 1 und bewerte deine Aussprache.</div>';
+        } else {
+          evaluatedDays.forEach(({ dayObj, stats }) => {
+            const row = document.createElement('div');
+            row.className = 'history-item';
+            row.innerHTML = `
+              <div>
+                <div style="font-weight:700; font-size:13.5px;">Tag ${dayObj.day} · ${dayObj.theme}</div>
+                <div style="font-size:11.5px; color:var(--text-muted);">${stats.ratedCount}/${stats.total} Sätze bewertet</div>
+              </div>
+              <div class="history-scores">
+                <span style="color:var(--accent);">${stats.avgAus.toFixed(1)}</span>
+                <span style="color:var(--text-dim);">/</span>
+                <span style="color:var(--violet);">${stats.avgAkz.toFixed(1)}</span>
+              </div>
+            `;
+            row.addEventListener('click', () => {
+              state.currentDay = dayObj.day;
+              state.currentSentenceIdx = 0;
+              saveState();
+              switchView('practice');
+            });
+            histWrap.appendChild(row);
+          });
+        }
+      }
+
+      function renderSvgChart() {
+        const container = document.getElementById('chart-container');
+        const points = CURRICULUM.map(d => {
+          const st = getDayStats(d.day);
+          return { day: d.day, aus: st.avgAus, akz: st.avgAkz };
+        });
+        const hasAny = points.some(p => p.aus !== null);
+
+        const W = 440;
+        const H = 175;
+        const padL = 28;
+        const padR = 12;
+        const padT = 14;
+        const padB = 26;
+        const plotW = W - padL - padR;
+        const plotH = H - padT - padB;
+
+        const xPos = (day) => padL + ((day - 1) / (CURRICULUM.length - 1)) * plotW;
+        const yPos = (val) => padT + (1 - val / 10) * plotH;
+
+        let gridSvg = '';
+        [0, 5, 10].forEach(v => {
+          const y = yPos(v);
+          gridSvg += `<line x1="${padL}" y1="${y}" x2="${W - padR}" y2="${y}" stroke="#263248" stroke-dasharray="3 3" />`;
+          gridSvg += `<text x="${padL - 6}" y="${y + 4}" fill="#64748b" font-size="10" text-anchor="end">${v}</text>`;
+        });
+
+        let xLabels = '';
+        [1, 4, 7, 10, 14].forEach(d => {
+          xLabels += `<text x="${xPos(d)}" y="${H - 6}" fill="#64748b" font-size="10" text-anchor="middle">T${d}</text>`;
+        });
+
+        let ausPath = '';
+        let akzPath = '';
+        let dotsSvg = '';
+        let firstAus = true;
+        let firstAkz = true;
+
+        points.forEach(p => {
+          if (p.aus !== null) {
+            const x = xPos(p.day);
+            const yA = yPos(p.aus);
+            const yK = yPos(p.akz);
+            ausPath += `${firstAus ? 'M' : 'L'} ${x.toFixed(1)} ${yA.toFixed(1)} `;
+            akzPath += `${firstAkz ? 'M' : 'L'} ${x.toFixed(1)} ${yK.toFixed(1)} `;
+            firstAus = false;
+            firstAkz = false;
+            dotsSvg += `<circle cx="${x.toFixed(1)}" cy="${yA.toFixed(1)}" r="4" fill="#38bdf8" stroke="#0b0f17" stroke-width="1.5" />`;
+            dotsSvg += `<circle cx="${x.toFixed(1)}" cy="${yK.toFixed(1)}" r="4" fill="#a78bfa" stroke="#0b0f17" stroke-width="1.5" />`;
+          }
+        });
+
+        const emptyNote = hasAny
+          ? ''
+          : `<text x="${W / 2}" y="${H / 2}" fill="#64748b" font-size="12" text-anchor="middle">Bewerte Sätze, um deinen Verlauf zu sehen.</text>`;
+
+        container.innerHTML = `
+          <svg viewBox="0 0 ${W} ${H}" width="100%" style="display:block; height:auto;">
+            ${gridSvg}
+            ${xLabels}
+            ${ausPath ? `<path d="${ausPath}" fill="none" stroke="#38bdf8" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" />` : ''}
+            ${akzPath ? `<path d="${akzPath}" fill="none" stroke="#a78bfa" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" />` : ''}
+            ${dotsSvg}
+            ${emptyNote}
+          </svg>
+        `;
+      }
+
+      function renderPlan() {
+        const grid = document.getElementById('days-grid');
+        grid.innerHTML = '';
+        CURRICULUM.forEach(dayObj => {
+          const stats = getDayStats(dayObj.day);
+          const tile = document.createElement('button');
+          tile.type = 'button';
+          tile.className = 'day-tile' + (dayObj.day === state.currentDay ? ' active' : '');
+          const avgText = stats.ratedCount > 0
+            ? `Ø ${stats.avgAus.toFixed(1)} / ${stats.avgAkz.toFixed(1)}`
+            : `${stats.total} Sätze`;
+
+          tile.innerHTML = `
+            <div class="day-tile-top">
+              <span>Tag ${dayObj.day}</span>
+              ${stats.complete ? '<span class="badge green">✓</span>' : `<span class="badge">${stats.ratedCount}/${stats.total}</span>`}
+            </div>
+            <div class="day-tile-theme">${dayObj.theme}</div>
+            <div class="day-tile-meta">
+              <span>A1.1</span>
+              <span>${avgText}</span>
+            </div>
+          `;
+          tile.addEventListener('click', () => {
+            stopAllAudio();
+            state.currentDay = dayObj.day;
+            state.currentSentenceIdx = 0;
+            saveState();
+            switchView('practice');
+          });
+          grid.appendChild(tile);
+        });
+      }
+
+      function renderRoutine() {
+        document.getElementById('input-target-time').value = state.targetTime || '23:00';
+        const doneToday = (state.activeDates || []).includes(todayKey());
+        const badge = document.getElementById('routine-today-badge');
+        badge.textContent = doneToday ? 'Erledigt ✓' : 'Heute offen';
+        badge.className = doneToday ? 'badge green' : 'badge';
+
+        // Compute countdown to target time
+        const parts = (state.targetTime || '23:00').split(':');
+        const targetH = parseInt(parts[0], 10) || 23;
+        const targetM = parseInt(parts[1], 10) || 0;
+        const now = new Date();
+        const target = new Date(now);
+        target.setHours(targetH, targetM, 0, 0);
+        if (target <= now) {
+          target.setDate(target.getDate() + 1);
+        }
+        const diffMin = Math.round((target - now) / 60000);
+        const h = Math.floor(diffMin / 60);
+        const m = diffMin % 60;
+        document.getElementById('routine-countdown').textContent = `Noch ${h} Std. ${m} Min. bis ${state.targetTime} Uhr`;
+      }
+
+      function switchView(viewName) {
+        activeView = viewName;
+        stopAllAudio();
+        document.querySelectorAll('.view').forEach(v => v.classList.remove('active'));
+        document.getElementById(`view-${viewName}`).classList.add('active');
+
+        document.querySelectorAll('.nav-item').forEach(btn => {
+          btn.classList.toggle('active', btn.dataset.view === viewName);
+        });
+
+        if (viewName === 'practice') renderPractice();
+        if (viewName === 'progress') renderProgress();
+        if (viewName === 'plan') renderPlan();
+        if (viewName === 'routine') renderRoutine();
+      }
+
+      // =========================================================
+      // 6. PWA MANIFEST & INSTALL PROMPT
+      // =========================================================
+      function setupPwaManifest() {
+        if ('serviceWorker' in navigator) {
+          window.addEventListener('load', () => {
+            navigator.serviceWorker.register('./sw.js').catch(() => {});
+          });
+        }
+      }
+
+      window.addEventListener('beforeinstallprompt', (e) => {
+        e.preventDefault();
+        deferredInstallPrompt = e;
+        const btn = document.getElementById('btn-install-pwa');
+        if (btn) btn.style.display = 'inline-flex';
+      });
+
+      // =========================================================
+      // 7. EVENT LISTENERS
+      // =========================================================
+      document.querySelectorAll('.nav-item').forEach(btn => {
+        btn.addEventListener('click', () => switchView(btn.dataset.view));
+      });
+
+      document.getElementById('btn-prev-day').addEventListener('click', () => {
+        if (state.currentDay > 1) {
+          stopAllAudio();
+          state.currentDay -= 1;
+          state.currentSentenceIdx = 0;
+          saveState();
+          renderPractice();
+        }
+      });
+
+      document.getElementById('btn-next-day').addEventListener('click', () => {
+        if (state.currentDay < CURRICULUM.length) {
+          stopAllAudio();
+          state.currentDay += 1;
+          state.currentSentenceIdx = 0;
+          saveState();
+          renderPractice();
+        }
+      });
+
+      document.getElementById('btn-tts').addEventListener('click', () => {
+        if ('speechSynthesis' in window && window.speechSynthesis.speaking) {
+          stopAllAudio();
+          return;
+        }
+        const dayObj = getDayObj(state.currentDay);
+        speakGerman(dayObj.sentences[state.currentSentenceIdx].text);
+      });
+
+      document.getElementById('btn-speed-1').addEventListener('click', () => {
+        state.speechRate = 1.0;
+        saveState();
+        renderPractice();
+      });
+
+      document.getElementById('btn-speed-08').addEventListener('click', () => {
+        state.speechRate = 0.8;
+        saveState();
+        renderPractice();
+      });
+
+      document.getElementById('btn-record').addEventListener('click', toggleRecording);
+      document.getElementById('btn-play-rec').addEventListener('click', playUserRecording);
+      document.getElementById('btn-compare').addEventListener('click', playComparison);
+
+      document.getElementById('slider-aussprache').addEventListener('input', (e) => {
+        updateCurrentScore('aussprache', e.target.value);
+      });
+      document.getElementById('slider-akzent').addEventListener('input', (e) => {
+        updateCurrentScore('akzent', e.target.value);
+      });
+
+      document.getElementById('btn-aus-minus').addEventListener('click', () => {
+        const cur = Number(document.getElementById('slider-aussprache').value) || 0;
+        updateCurrentScore('aussprache', cur - 0.1);
+      });
+      document.getElementById('btn-aus-plus').addEventListener('click', () => {
+        const cur = Number(document.getElementById('slider-aussprache').value) || 0;
+        updateCurrentScore('aussprache', cur + 0.1);
+      });
+      document.getElementById('btn-akz-minus').addEventListener('click', () => {
+        const cur = Number(document.getElementById('slider-akzent').value) || 0;
+        updateCurrentScore('akzent', cur - 0.1);
+      });
+      document.getElementById('btn-akz-plus').addEventListener('click', () => {
+        const cur = Number(document.getElementById('slider-akzent').value) || 0;
+        updateCurrentScore('akzent', cur + 0.1);
+      });
+
+      document.getElementById('sentence-note').addEventListener('input', (e) => {
+        const key = sentenceKey(state.currentDay, state.currentSentenceIdx);
+        const rec = getScoreRecord(state.currentDay, state.currentSentenceIdx);
+        rec.note = e.target.value;
+        state.scores[key] = rec;
+        saveState();
+      });
+
+      document.getElementById('btn-prev-sentence').addEventListener('click', () => {
+        if (state.currentSentenceIdx > 0) {
+          stopAllAudio();
+          state.currentSentenceIdx -= 1;
+          saveState();
+          renderPractice();
+        }
+      });
+
+      document.getElementById('btn-next-sentence').addEventListener('click', () => {
+        stopAllAudio();
+        const dayObj = getDayObj(state.currentDay);
+        if (state.currentSentenceIdx < dayObj.sentences.length - 1) {
+          state.currentSentenceIdx += 1;
+          saveState();
+          renderPractice();
+        } else if (state.currentDay < CURRICULUM.length) {
+          state.currentDay += 1;
+          state.currentSentenceIdx = 0;
+          saveState();
+          renderPractice();
+          showToast(`Tag ${state.currentDay} geöffnet.`);
+        } else {
+          switchView('progress');
+        }
+      });
+
+      // Help / Turkish Hint Modal
+      const helpModal = document.getElementById('modal-help');
+      const helpBtn = document.getElementById('btn-help-toggle');
+      helpBtn.addEventListener('click', () => {
+        helpModal.classList.add('open');
+        helpBtn.classList.add('active');
+      });
+      document.getElementById('btn-close-help').addEventListener('click', () => {
+        helpModal.classList.remove('open');
+        helpBtn.classList.remove('active');
+      });
+      helpModal.addEventListener('click', (e) => {
+        if (e.target === helpModal) {
+          helpModal.classList.remove('open');
+          helpBtn.classList.remove('active');
+        }
+      });
+
+      // Routine Time
+      document.getElementById('input-target-time').addEventListener('change', (e) => {
+        state.targetTime = e.target.value || '23:00';
+        saveState();
+        renderHeader();
+        renderRoutine();
+        showToast(`Tagesziel: ${state.targetTime} Uhr`);
+      });
+
+      // PWA Install
+      document.getElementById('btn-install-pwa').addEventListener('click', async () => {
+        if (!deferredInstallPrompt) return;
+        deferredInstallPrompt.prompt();
+        try {
+          await deferredInstallPrompt.userChoice;
+        } catch (e) {}
+        deferredInstallPrompt = null;
+        document.getElementById('btn-install-pwa').style.display = 'none';
+      });
+
+      // Export JSON
+      document.getElementById('btn-export-json').addEventListener('click', () => {
+        try {
+          const blob = new Blob([JSON.stringify(state, null, 2)], { type: 'application/json' });
+          const url = URL.createObjectURL(blob);
+          const a = document.createElement('a');
+          a.href = url;
+          a.download = `klardeutsch-backup-${todayKey()}.json`;
+          document.body.appendChild(a);
+          a.click();
+          a.remove();
+          URL.revokeObjectURL(url);
+          showToast('Backup exportiert.');
+        } catch (e) {
+          showToast('Export nicht möglich.');
+        }
+      });
+
+      // Reset Modal
+      const resetModal = document.getElementById('modal-reset');
+      document.getElementById('btn-reset-open').addEventListener('click', () => resetModal.classList.add('open'));
+      document.getElementById('btn-close-reset').addEventListener('click', () => resetModal.classList.remove('open'));
+      document.getElementById('btn-cancel-reset').addEventListener('click', () => resetModal.classList.remove('open'));
+      resetModal.addEventListener('click', (e) => {
+        if (e.target === resetModal) resetModal.classList.remove('open');
+      });
+      document.getElementById('btn-confirm-reset').addEventListener('click', () => {
+        state = defaultState();
+        saveState();
+        resetModal.classList.remove('open');
+        renderHeader();
+        switchView('practice');
+        showToast('Alle Daten zurückgesetzt.');
+      });
+
+      // =========================================================
+      // 8. INIT
+      // =========================================================
+      setupPwaManifest();
+      renderHeader();
+      renderPractice();
+    })();
+  </script>
+</body>
+</html>
